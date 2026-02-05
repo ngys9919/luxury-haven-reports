@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Performance Report - Luxury Haven Hotel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a00 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #ff6a00;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .header .date {
+            color: #999;
+            font-size: 1em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a00 100%);
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+
+        .health-score-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .health-score-value {
+            font-size: 5em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .health-score-value.excellent { color: #10b981; }
+        .health-score-value.good { color: #3b82f6; }
+        .health-score-value.fair { color: #f59e0b; }
+        .health-score-value.poor { color: #ef4444; }
+
+        .health-status {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .health-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .health-component {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .health-component-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .health-component-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6a00;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .metric-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .metric-card-title {
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .metric-card-icon {
+            font-size: 2em;
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff6a00;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .metric-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            margin-top: 10px;
+        }
+
+        .metric-detail-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .metric-detail-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.8em;
+            margin: 30px 0 20px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .highlights-banner {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .highlights-title {
+            font-size: 1.3em;
+            color: #ff6a00;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .highlight-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .highlight-item:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        .highlight-text {
+            flex: 1;
+            color: #333;
+        }
+
+        .highlight-value {
+            font-weight: bold;
+            color: #ff6a00;
+            margin-left: 10px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a00 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            color: #666;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .health-score-value {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏨 Luxury Haven Hotel</h1>
+            <div class="subtitle">Daily Performance Report</div>
+            <div class="badge">📅 24-HOUR SNAPSHOT</div>
+            <div class="date" id="reportDate">February 5, 2026</div>
+        </div>
+
+        <!-- Health Score Card -->
+        <div class="health-score-card">
+            <h2>Daily Health Score</h2>
+            <div class="health-score-value poor" id="healthScore">5</div>
+            <div class="health-status" id="healthStatus">Needs Attention</div>
+            <div style="color: #666; margin-bottom: 20px;">System requires immediate attention</div>
+            
+            <div class="health-breakdown">
+                <div class="health-component">
+                    <div class="health-component-label">Booking Health</div>
+                    <div class="health-component-value" id="bookingScore">5/40</div>
+                </div>
+                <div class="health-component">
+                    <div class="health-component-label">User Health</div>
+                    <div class="health-component-value" id="userScore">0/30</div>
+                </div>
+                <div class="health-component">
+                    <div class="health-component-label">Revenue Health</div>
+                    <div class="health-component-value" id="revenueScore">0/30</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Highlights -->
+        <div class="highlights-banner">
+            <div class="highlights-title">📊 Today's Highlights</div>
+            <div class="highlight-item">
+                <span class="highlight-icon">👥</span>
+                <span class="highlight-text">Total Users:</span>
+                <span class="highlight-value" id="totalUsers">0</span>
+            </div>
+            <div class="highlight-item">
+                <span class="highlight-icon">📅</span>
+                <span class="highlight-text">New Bookings Today:</span>
+                <span class="highlight-value" id="newBookings">0</span>
+            </div>
+            <div class="highlight-item">
+                <span class="highlight-icon">✅</span>
+                <span class="highlight-text">Confirmation Rate:</span>
+                <span class="highlight-value" id="confirmationRate">0%</span>
+            </div>
+            <div class="highlight-item">
+                <span class="highlight-icon">💰</span>
+                <span class="highlight-text">Today's Revenue:</span>
+                <span class="highlight-value" id="todayRevenue">$0.00</span>
+            </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <h2 class="section-title">📈 24-Hour Performance Metrics</h2>
+        
+        <div class="metrics-grid">
+            <!-- User Activity -->
+            <div class="metric-card">
+                <div class="metric-card-header">
+                    <div class="metric-card-title">👥 User Activity</div>
+                    <div class="metric-card-icon">👤</div>
+                </div>
+                <div class="metric-value" id="metricTotalUsers">0</div>
+                <div class="metric-label">Total Users</div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">New Users Today</span>
+                    <span class="metric-detail-value" id="metricNewUsers">0</span>
+                </div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">Active Users</span>
+                    <span class="metric-detail-value" id="metricActiveUsers">0</span>
+                </div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">Growth Rate</span>
+                    <span class="metric-detail-value" id="metricGrowthRate">0%</span>
+                </div>
+            </div>
+
+            <!-- Booking Activity -->
+            <div class="metric-card">
+                <div class="metric-card-header">
+                    <div class="metric-card-title">📅 Booking Activity</div>
+                    <div class="metric-card-icon">📋</div>
+                </div>
+                <div class="metric-value" id="metricNewBookings">0</div>
+                <div class="metric-label">New Bookings Today</div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">Confirmed</span>
+                    <span class="metric-detail-value" id="metricConfirmed">0</span>
+                </div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">Cancelled</span>
+                    <span class="metric-detail-value" id="metricCancelled">0</span>
+                </div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">Avg Nights</span>
+                    <span class="metric-detail-value" id="metricAvgNights">0</span>
+                </div>
+            </div>
+
+            <!-- Revenue -->
+            <div class="metric-card">
+                <div class="metric-card-header">
+                    <div class="metric-card-title">💰 Revenue</div>
+                    <div class="metric-card-icon">💵</div>
+                </div>
+                <div class="metric-value" id="metricRevenue">$0.00</div>
+                <div class="metric-label">Today's Revenue</div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">Avg Booking Value</span>
+                    <span class="metric-detail-value" id="metricAvgValue">$0.00</span>
+                </div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">Potential Revenue</span>
+                    <span class="metric-detail-value" id="metricPotential">$0.00</span>
+                </div>
+                <div class="metric-detail">
+                    <span class="metric-detail-label">Lost Revenue</span>
+                    <span class="metric-detail-value" id="metricLost">$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Rooms Table -->
+        <h2 class="section-title">🏆 Top Performing Rooms Today</h2>
+        <div class="table-container">
+            <table id="topRoomsTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Room Name</th>
+                        <th>Bookings</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody id="topRoomsBody">
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📊</div>
+                                <div>No booking data available for today</div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>🤖 Automated Daily Report • Generated on <span id="generatedAt">February 5, 2026 11:32 AM</span></p>
+            <p style="margin-top: 10px;">Luxury Haven Hotel Performance Monitoring System</p>
+        </div>
+    </div>
+
+    <script>
+        // Report data (from JSON)
+        const reportData = {
+            "report_metadata": {
+                "generated_at": "2026-02-05T11:32:12.346310",
+                "period_start": "2026-02-04T11:32:12.346305",
+                "period_end": "2026-02-05T11:32:12.346305",
+                "period_days": 1,
+                "report_type": "daily"
+            },
+            "user_metrics": {
+                "total_users": 0,
+                "new_users": 0,
+                "active_users": 0,
+                "user_growth_rate": 0
+            },
+            "booking_metrics": {
+                "total_bookings": 0,
+                "new_bookings": 0,
+                "confirmed_bookings": 0,
+                "cancelled_bookings": 0,
+                "confirmation_rate": 0,
+                "cancellation_rate": 0,
+                "avg_nights_per_booking": 0
+            },
+            "revenue_metrics": {
+                "total_revenue": 0,
+                "avg_booking_value": 0,
+                "potential_revenue": 0,
+                "lost_revenue": 0,
+                "top_performing_rooms": []
+            },
+            "health_score": {
+                "total_score": 5,
+                "booking_score": 5,
+                "user_score": 0,
+                "revenue_score": 0,
+                "status": "Needs Attention",
+                "color": "poor"
+            }
+        };
+
+        // Format currency
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            }).format(value);
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Update page with report data
+        function updateReport() {
+            // Header
+            document.getElementById('reportDate').textContent = formatDate(reportData.report_metadata.period_end);
+            document.getElementById('generatedAt').textContent = formatDate(reportData.report_metadata.generated_at);
+
+            // Health Score
+            const healthScore = reportData.health_score;
+            document.getElementById('healthScore').textContent = healthScore.total_score;
+            document.getElementById('healthScore').className = `health-score-value ${healthScore.color}`;
+            document.getElementById('healthStatus').textContent = healthScore.status;
+            document.getElementById('bookingScore').textContent = `${healthScore.booking_score}/40`;
+            document.getElementById('userScore').textContent = `${healthScore.user_score}/30`;
+            document.getElementById('revenueScore').textContent = `${healthScore.revenue_score}/30`;
+
+            // Highlights
+            document.getElementById('totalUsers').textContent = reportData.user_metrics.total_users;
+            document.getElementById('newBookings').textContent = reportData.booking_metrics.new_bookings;
+            document.getElementById('confirmationRate').textContent = reportData.booking_metrics.confirmation_rate + '%';
+            document.getElementById('todayRevenue').textContent = formatCurrency(reportData.revenue_metrics.total_revenue);
+
+            // Metrics
+            document.getElementById('metricTotalUsers').textContent = reportData.user_metrics.total_users;
+            document.getElementById('metricNewUsers').textContent = reportData.user_metrics.new_users;
+            document.getElementById('metricActiveUsers').textContent = reportData.user_metrics.active_users;
+            document.getElementById('metricGrowthRate').textContent = reportData.user_metrics.user_growth_rate + '%';
+
+            document.getElementById('metricNewBookings').textContent = reportData.booking_metrics.new_bookings;
+            document.getElementById('metricConfirmed').textContent = reportData.booking_metrics.confirmed_bookings;
+            document.getElementById('metricCancelled').textContent = reportData.booking_metrics.cancelled_bookings;
+            document.getElementById('metricAvgNights').textContent = reportData.booking_metrics.avg_nights_per_booking;
+
+            document.getElementById('metricRevenue').textContent = formatCurrency(reportData.revenue_metrics.total_revenue);
+            document.getElementById('metricAvgValue').textContent = formatCurrency(reportData.revenue_metrics.avg_booking_value);
+            document.getElementById('metricPotential').textContent = formatCurrency(reportData.revenue_metrics.potential_revenue);
+            document.getElementById('metricLost').textContent = formatCurrency(reportData.revenue_metrics.lost_revenue);
+
+            // Top Rooms
+            const topRooms = reportData.revenue_metrics.top_performing_rooms;
+            const tbody = document.getElementById('topRoomsBody');
+            
+            if (topRooms && topRooms.length > 0) {
+                tbody.innerHTML = topRooms.map((room, index) => `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${room.room_name}</td>
+                        <td>${room.bookings}</td>
+                        <td>${formatCurrency(room.revenue)}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Initialize
+        updateReport();
+    </script>
+</body>
+</html>

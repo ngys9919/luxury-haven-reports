@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Reports - Luxury Haven Hotel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .header .description {
+            color: #999;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .report-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .report-card.daily {
+            border-top: 5px solid #ff6a00;
+        }
+
+        .report-card.weekly {
+            border-top: 5px solid #667eea;
+        }
+
+        .report-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .report-title {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .report-card.daily .report-title {
+            color: #ff6a00;
+        }
+
+        .report-card.weekly .report-title {
+            color: #667eea;
+        }
+
+        .report-description {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .report-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .report-card.daily .report-badge {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6a00 100%);
+            color: white;
+        }
+
+        .report-card.weekly .report-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .report-features {
+            list-style: none;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .report-features li {
+            padding: 8px 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+        }
+
+        .report-features li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .footer {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            color: #666;
+        }
+
+        .footer-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .footer-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .report-card {
+                padding: 30px;
+            }
+
+            .report-title {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏨 Luxury Haven Hotel</h1>
+            <div class="subtitle">Performance Reports Dashboard</div>
+            <div class="description">
+                Access comprehensive daily and weekly performance analytics for your hotel operations.
+                Monitor key metrics, track trends, and make data-driven decisions.
+            </div>
+        </div>
+
+        <!-- Reports Grid -->
+        <div class="reports-grid">
+            <!-- Daily Report Card -->
+            <a href="daily-performance-report.html" class="report-card daily">
+                <div class="report-icon">📅</div>
+                <div class="report-title">Daily Report</div>
+                <div class="report-description">
+                    Get instant insights into your hotel's performance over the last 24 hours.
+                    Perfect for morning briefings and quick status checks.
+                </div>
+                <div class="report-badge">24-HOUR SNAPSHOT</div>
+                <ul class="report-features">
+                    <li>Today's health score & status</li>
+                    <li>User activity & new registrations</li>
+                    <li>Booking confirmations & revenue</li>
+                    <li>Top performing rooms today</li>
+                </ul>
+            </a>
+
+            <!-- Weekly Report Card -->
+            <a href="weekly-performance-report.html" class="report-card weekly">
+                <div class="report-icon">📆</div>
+                <div class="report-title">Weekly Report</div>
+                <div class="report-description">
+                    Analyze trends and patterns across the past 7 days.
+                    Ideal for team meetings and strategic planning.
+                </div>
+                <div class="report-badge">7-DAY ANALYSIS</div>
+                <ul class="report-features">
+                    <li>Weekly health score & trends</li>
+                    <li>User growth & engagement</li>
+                    <li>Booking patterns & revenue</li>
+                    <li>Room performance rankings</li>
+                </ul>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-title">🤖 Automated Performance Monitoring System</div>
+            <p>Reports are automatically generated and updated on schedule</p>
+            <div class="footer-links">
+                <a href="https://github.com/ngys9919/hotel-booking-farm-stack" class="footer-link" target="_blank">
+                    📦 Source Code
+                </a>
+                <a href="https://ngys9919.github.io/luxury-haven-booking/" class="footer-link" target="_blank">
+                    🏨 Booking System
+                </a>
+                <a href="https://ngys9919.github.io/luxury-haven-admin/" class="footer-link" target="_blank">
+                    🔐 Admin Panel
+                </a>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #999;">
+                Luxury Haven Hotel © 2026 • Performance Analytics Platform
+            </p>
+        </div>
+    </div>
+</body>
+</html>
